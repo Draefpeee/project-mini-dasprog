@@ -3,6 +3,12 @@ TAHUN_INI = 2026
 
 
 def cek_tanggal_valid(tanggal, bulan):
+    """Mengecek apa tanggal dan bulan ada di kalender TAHUN_INI
+    
+    Kontrak: cek_tanggal_valid(int) -> bool
+    Prasyarat: tanggal dan bulan berupa bilangan bulat.
+    Hasil: True jika valid, False jika tidak"""
+
     # Pastikan bulan 1-12 dan tanggal minimal 1
     if bulan < 1 or bulan > 12 or tanggal < 1:
         return False
@@ -14,8 +20,9 @@ def cek_tanggal_valid(tanggal, bulan):
     # Bulan dengan 30 hari: Apr, Jun, Sep, Nov
     elif bulan in [4, 6, 9, 11]:
         return tanggal <= 30
-
+    
     # Bulan Februari (cek kabisat juga agar bisa dipakai di tahun lain)
+    #Prompt : Jika saya membuat percabangan pada validasi tanggal di setiap bulan dengan python, bagaimana cara saya memvalidasi tanggal pada bulan 2? Karena ada tanggal 28 dan 29
     elif bulan == 2:
         kabisat = (TAHUN_INI % 4 == 0 and TAHUN_INI % 100 != 0) or (TAHUN_INI % 400 == 0)
         if kabisat:
