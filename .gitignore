@@ -68,9 +68,39 @@ def ambil_pengeluaran_bulan(daftar_catatan, bulan_target):
             hasil.append(item)
     return hasil
 
-
 def hitung_total(daftar_catatan):
     total = 0
     for item in daftar_catatan:
         total = total + item["jumlah"]
     return total
+
+# --- Program Utama ---
+while True:
+    print(f"\n=== CATATAN PENGELUARAN TAHUN {TAHUN_INI} ===")
+    print("1. Tambah Pengeluaran")
+    print("2. Lihat Pengeluaran per Bulan")
+    print("3. Keluar")
+    pilihan = input("Pilih menu (1/2/3): ")
+
+    if pilihan == "1":
+        bulan = int(input("Masukkan bulan (1-12): "))
+        tanggal = int(input("Masukkan tanggal: "))
+
+        if cek_tanggal_valid(tanggal, bulan):
+            while True:
+                kategori = input("Kategori (Makan/Hiburan/Transport/dll): ").replace("|", "-")
+                if ("0" in kategori or "1" in kategori or "2" in kategori or "3" in kategori or "4" in kategori or "5" in kategori or "6" in kategori or "7" in kategori or "8" in kategori or "9" in kategori):
+                    print("Masukkan Tidak Boleh Angka!!")
+                else:
+                    break
+            keterangan = input("Detailnya apa (misal: Makan ayam geprek / Ke pantai): ").replace("|", "-")
+            jumlah = int(input("Jumlah pengeluaran (angka saja): "))
+            if jumlah < 500:
+                print("Jumlah Tidak Diterima")
+            else:
+                catatan_baru = buat_catatan(tanggal, bulan, kategori, keterangan, jumlah)
+                simpan_ke_file(catatan_baru)
+                print("Berhasil dicatat!")       
+        else:
+            print(f"Gagal: Masukkan Tidak Tersedia!")
+
