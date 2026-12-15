@@ -31,6 +31,10 @@ def cek_tanggal_valid(tanggal, bulan):
             return tanggal <= 28
 
 def buat_catatan(tanggal, bulan, kategori, keterangan, jumlah):
+    """Menyusun satu catatan pengeluaran menjadi dictionary.
+
+    Kontrak: (int, int, str, str, int) -> dict
+    Hasil: dict berisi tahun, tanggal, bulan, kategori, keterangan, jumlah."""
     return {
         "tahun": TAHUN_INI,
         "tanggal": tanggal,
@@ -43,6 +47,10 @@ def buat_catatan(tanggal, bulan, kategori, keterangan, jumlah):
 #Prompt : Tolong buatkan fungsi python dengan nama simpan_ke_file, yang isinya catatan. Nanti catatannya disimpan ke file, tiap catatan jadi satu baris baru,
 #         jangan menimpa yang lama. Isinya tahun, bulan, tanggal, kategori, keterangan, sama jumlah, dipisahin pake tanda |
 def simpan_ke_file(catatan):
+    """Menambahkan satu catatan ke baris baru di akhir file.
+
+    Kontrak: (dict) -> bool
+    Hasil: True jika berhasil disimpan, False jika gagal."""
     baris = (
         f"{catatan['tahun']}|{catatan['bulan']}|{catatan['tanggal']}|"
         f"{catatan['kategori']}|{catatan['keterangan']}|{catatan['jumlah']}\n"
@@ -51,6 +59,10 @@ def simpan_ke_file(catatan):
         file.write(baris)
 
 def muat_semua_catatan():
+    """Membaca semua catatan dari file.
+
+    Kontrak: () -> list[dict]
+    Hasil: list catatan; [] jika file tidak ada atau kosong. Baris rusak dilewati."""   
     daftar = []
     try:
         with open(NAMA_FILE, mode="r", encoding="utf-8") as file:
@@ -71,6 +83,10 @@ def muat_semua_catatan():
     return daftar
 
 def ambil_pengeluaran_bulan(daftar_catatan, bulan_target):
+    """Memilih catatan yang bulannya sama dengan bulan_target.
+
+    Kontrak: (list[dict], int) -> list[dict]
+    Hasil: list hasil pilihan; [] jika tidak ada yang cocok."""
     hasil = []
     for item in daftar_catatan:
         if item["bulan"] == bulan_target:
@@ -110,15 +126,20 @@ while True:
                 break
             print("Gagal: Masukkan Tidak Tersedia!")
 
+        #Prompt : Mengapa program saya masih tetap bisa berjalan meskipun input kosong? (114-130)
         while True:
-            kategori = input("Kategori (Makan/Hiburan/Transport/dll): ").replace("|", "-")
+            kategori = input("Kategori (Makan/Hiburan/Transport/dll): ").replace("|", "-").strip()
+            if kategori == "":
+                print("Masukkan Tidak Boleh Kosong")
             if any(angka in kategori for angka in "0123456789"):
                 print("Masukkan Tidak Boleh Angka!!")
             else:
                 break
 
         while True:   
-            keterangan = input("Detailnya apa (misal: Makan ayam geprek / Ke pantai): ").replace("|", "-")
+            keterangan = input("Detailnya apa (misal: Makan ayam geprek / Ke pantai): ").replace("|", "-").strip()
+            if keterangan == "":
+                print("Masukkan Tidak Boleh Kosong")
             if any(angka in keterangan for angka in "0123456789"):
                 print("Masukkan Tidak Boleh Angka!!")
             else:
