@@ -162,6 +162,7 @@ while True:
                             f"| [{item['kategori']}] {item['keterangan']} : Rp{item['jumlah']}"
                         )
                     print(f"Total Pengeluaran Bulan {bulan_cari}: Rp{total_bulan}")
+                break
             else:
                 print("Bulan tidak valid (harus 1-12).")
 
