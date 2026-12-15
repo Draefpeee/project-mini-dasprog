@@ -119,3 +119,29 @@ while True:
         else:
             print(f"Gagal: Masukkan Tidak Tersedia!")
 
+    elif pilihan == "2":
+        bulan_cari = int(input("Lihat bulan ke berapa (1-12)? "))
+
+        if 1 <= bulan_cari <= 12:
+            semua_data = muat_semua_catatan()
+            data_bulan = ambil_pengeluaran_bulan(semua_data, bulan_cari)
+            total_bulan = hitung_total(data_bulan)
+
+            print(f"\n--- Rincian Bulan {bulan_cari}/{TAHUN_INI} ---")
+            if len(data_bulan) == 0:
+                print("Belum ada catatan di bulan ini.")
+            else:
+                for item in data_bulan:
+                    print(
+                        f"Tgl {item['tanggal']}/{item['bulan']}/{item['tahun']} "
+                        f"| [{item['kategori']}] {item['keterangan']} : Rp{item['jumlah']}"
+                    )
+                print(f"Total Pengeluaran Bulan {bulan_cari}: Rp{total_bulan}")
+        else:
+            print("Bulan tidak valid (harus 1-12).")
+
+    elif pilihan == "3":
+        print("Program selesai. Data tetap tersimpan.")
+        break
+    else:
+        print("Menu tidak tersedia.")
