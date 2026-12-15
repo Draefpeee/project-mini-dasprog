@@ -78,6 +78,12 @@ def ambil_pengeluaran_bulan(daftar_catatan, bulan_target):
     return hasil
 
 def hitung_total(daftar_catatan):
+    """Menjumlahkan seluruh nilai 'jumlah' dari daftar catatan.
+
+    Kontrak: hitung_total(list[dict]) -> int
+    Prasyarat: setiap item punya kunci 'jumlah' bertipe int.
+    Hasil: total pengeluaran; 0 jika daftar kosong."""
+
     total = 0
     for item in daftar_catatan:
         total = total + item["jumlah"]
