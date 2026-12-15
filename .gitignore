@@ -98,47 +98,72 @@ while True:
     pilihan = input("Pilih menu (1/2/3): ")
 
     if pilihan == "1":
-        bulan = int(input("Masukkan bulan (1-12): "))
-        tanggal = int(input("Masukkan tanggal: "))
+        while True:
+            try:
+                bulan = int(input("Masukkan bulan (1-12): "))
+                tanggal = int(input("Masukkan tanggal: "))
+            except ValueError:
+                print("Tolong Masukkan Angka Gess!!")
+                continue
 
-        if cek_tanggal_valid(tanggal, bulan):
-            while True:
-                kategori = input("Kategori (Makan/Hiburan/Transport/dll): ").replace("|", "-")
-                if ("0" in kategori or "1" in kategori or "2" in kategori or "3" in kategori or "4" in kategori or "5" in kategori or "6" in kategori or "7" in kategori or "8" in kategori or "9" in kategori):
-                    print("Masukkan Tidak Boleh Angka!!")
-                else:
-                    break
+            if cek_tanggal_valid(tanggal, bulan):
+                break
+            print("Gagal: Masukkan Tidak Tersedia!")
+
+        while True:
+            kategori = input("Kategori (Makan/Hiburan/Transport/dll): ").replace("|", "-")
+            if any(angka in kategori for angka in "0123456789"):
+                print("Masukkan Tidak Boleh Angka!!")
+            else:
+                break
+
+        while True:   
             keterangan = input("Detailnya apa (misal: Makan ayam geprek / Ke pantai): ").replace("|", "-")
-            jumlah = int(input("Jumlah pengeluaran (angka saja): "))
+            if any(angka in keterangan for angka in "0123456789"):
+                print("Masukkan Tidak Boleh Angka!!")
+            else:
+                break    
+
+        while True:
+            try:
+                jumlah = int(input("Jumlah pengeluaran (angka saja): "))
+            except ValueError:
+                print("Masukkan Angka Boskuhh!!")
+                continue     
+
             if jumlah < 500:
                 print("Jumlah Tidak Diterima")
             else:
                 catatan_baru = buat_catatan(tanggal, bulan, kategori, keterangan, jumlah)
                 simpan_ke_file(catatan_baru)
-                print("Berhasil dicatat!")       
-        else:
-            print(f"Gagal: Masukkan Tidak Tersedia!")
+                print("Berhasil dicatat!")
+                break
 
     elif pilihan == "2":
-        bulan_cari = int(input("Lihat bulan ke berapa (1-12)? "))
+        while True:
+            try:
+                bulan_cari = int(input("Lihat bulan ke berapa (1-12)? "))
+            except ValueError:
+                print("Masukkan Angka Boskuhh!!")
+                continue
 
-        if 1 <= bulan_cari <= 12:
-            semua_data = muat_semua_catatan()
-            data_bulan = ambil_pengeluaran_bulan(semua_data, bulan_cari)
-            total_bulan = hitung_total(data_bulan)
+            if 1 <= bulan_cari <= 12:
+                semua_data = muat_semua_catatan()
+                data_bulan = ambil_pengeluaran_bulan(semua_data, bulan_cari)
+                total_bulan = hitung_total(data_bulan)
 
-            print(f"\n--- Rincian Bulan {bulan_cari}/{TAHUN_INI} ---")
-            if len(data_bulan) == 0:
-                print("Belum ada catatan di bulan ini.")
+                print(f"\n--- Rincian Bulan {bulan_cari}/{TAHUN_INI} ---")
+                if len(data_bulan) == 0:
+                    print("Belum ada catatan di bulan ini.")
+                else:
+                    for item in data_bulan:
+                        print(
+                            f"Tgl {item['tanggal']}/{item['bulan']}/{item['tahun']} "
+                            f"| [{item['kategori']}] {item['keterangan']} : Rp{item['jumlah']}"
+                        )
+                    print(f"Total Pengeluaran Bulan {bulan_cari}: Rp{total_bulan}")
             else:
-                for item in data_bulan:
-                    print(
-                        f"Tgl {item['tanggal']}/{item['bulan']}/{item['tahun']} "
-                        f"| [{item['kategori']}] {item['keterangan']} : Rp{item['jumlah']}"
-                    )
-                print(f"Total Pengeluaran Bulan {bulan_cari}: Rp{total_bulan}")
-        else:
-            print("Bulan tidak valid (harus 1-12).")
+                print("Bulan tidak valid (harus 1-12).")
 
     elif pilihan == "3":
         print("Program selesai. Data tetap tersimpan.")
