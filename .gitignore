@@ -40,3 +40,24 @@ def simpan_ke_file(catatan):
     )
     with open(NAMA_FILE, mode="a", encoding="utf-8") as file:
         file.write(baris)
+
+def muat_semua_catatan():
+    daftar = []
+    try:
+        with open(NAMA_FILE, mode="r", encoding="utf-8") as file:
+            for baris in file:
+                kolom = baris.strip().split("|")
+                if len(kolom) == 6:
+                    catatan = {
+                        "tahun": int(kolom[0]),
+                        "bulan": int(kolom[1]),
+                        "tanggal": int(kolom[2]),
+                        "kategori": kolom[3],
+                        "keterangan": kolom[4],
+                        "jumlah": int(kolom[5]),
+                    }
+                    daftar.append(catatan)
+    except FileNotFoundError:
+        pass
+    return daftar
+
