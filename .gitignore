@@ -61,3 +61,16 @@ def muat_semua_catatan():
         pass
     return daftar
 
+def ambil_pengeluaran_bulan(daftar_catatan, bulan_target):
+    hasil = []
+    for item in daftar_catatan:
+        if item["bulan"] == bulan_target:
+            hasil.append(item)
+    return hasil
+
+
+def hitung_total(daftar_catatan):
+    total = 0
+    for item in daftar_catatan:
+        total = total + item["jumlah"]
+    return total
