@@ -21,6 +21,14 @@ def cek_tanggal_valid(tanggal, bulan):
         if kabisat:
             return tanggal <= 29
         else:
-
-
             return tanggal <= 28
+
+def buat_catatan(tanggal, bulan, kategori, keterangan, jumlah):
+    return {
+        "tahun": TAHUN_INI,
+        "tanggal": tanggal,
+        "bulan": bulan,
+        "kategori": kategori,
+        "keterangan": keterangan,
+        "jumlah": jumlah,
+    }
