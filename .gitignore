@@ -32,3 +32,11 @@ def buat_catatan(tanggal, bulan, kategori, keterangan, jumlah):
         "keterangan": keterangan,
         "jumlah": jumlah,
     }
+
+def simpan_ke_file(catatan):
+    baris = (
+        f"{catatan['tahun']}|{catatan['bulan']}|{catatan['tanggal']}|"
+        f"{catatan['kategori']}|{catatan['keterangan']}|{catatan['jumlah']}\n"
+    )
+    with open(NAMA_FILE, mode="a", encoding="utf-8") as file:
+        file.write(baris)
