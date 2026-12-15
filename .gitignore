@@ -40,6 +40,8 @@ def buat_catatan(tanggal, bulan, kategori, keterangan, jumlah):
         "jumlah": jumlah,
     }
 
+#Prompt : Tolong buatkan fungsi python dengan nama simpan_ke_file, yang isinya catatan. Nanti catatannya disimpan ke file, tiap catatan jadi satu baris baru,
+#         jangan menimpa yang lama. Isinya tahun, bulan, tanggal, kategori, keterangan, sama jumlah, dipisahin pake tanda |
 def simpan_ke_file(catatan):
     baris = (
         f"{catatan['tahun']}|{catatan['bulan']}|{catatan['tanggal']}|"
